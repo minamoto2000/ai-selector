@@ -1,0 +1,1240 @@
+[
+  {
+    "section": "4.1",
+    "category": "就職活動",
+    "subcategory": "企業・業界研究",
+    "tasks": [
+      {
+        "key": "a130b55387690ea8a189",
+        "id": "research-01",
+        "task": "求人情報・応募資格の確認",
+        "keywords": []
+      },
+      {
+        "key": "49fe877be9c6bacc5473",
+        "id": "research-02",
+        "task": "企業の基本情報収集",
+        "keywords": []
+      },
+      {
+        "key": "0c7b69fb764d0d4710be",
+        "id": "research-03",
+        "task": "IR・採用情報・技術ブログの横断調査",
+        "keywords": []
+      },
+      {
+        "key": "44cdaf4148ea0df5f4e7",
+        "id": "research-04",
+        "task": "業界構造の理解",
+        "keywords": []
+      },
+      {
+        "key": "99501723b4ff1b61287b",
+        "id": "research-05",
+        "task": "ビジネスモデルの理解",
+        "keywords": []
+      },
+      {
+        "key": "8bce7cbc4cdd156f27b0",
+        "id": "research-06",
+        "task": "顧客・収益源・競合の分析",
+        "keywords": []
+      },
+      {
+        "key": "904b76caaae11579eb4e",
+        "id": "research-07",
+        "task": "競合企業との比較",
+        "keywords": []
+      },
+      {
+        "key": "77d7572dad1ec1152094",
+        "id": "research-08",
+        "task": "事業上の課題・成長戦略の推論",
+        "keywords": []
+      },
+      {
+        "key": "b8055bdc0cdadf6ad94c",
+        "id": "research-09",
+        "task": "事業課題と技術課題の接続",
+        "keywords": []
+      },
+      {
+        "key": "865b10206f00d0d114a0",
+        "id": "research-10",
+        "task": "企業理解メモの作成・整理",
+        "keywords": []
+      },
+      {
+        "key": "f10b089929dd511371d1",
+        "id": "research-11",
+        "task": "企業理解メモの事実確認",
+        "keywords": []
+      },
+      {
+        "key": "fc56ca795c8342879c91",
+        "id": "research-12",
+        "task": "企業との適合性・志望度の判断",
+        "keywords": []
+      }
+    ]
+  },
+  {
+    "section": "4.2",
+    "category": "就職活動",
+    "subcategory": "企業理解度の測定",
+    "tasks": [
+      {
+        "key": "c77469c399e182496189",
+        "id": "understanding-01",
+        "task": "企業理解の確認問題生成",
+        "keywords": []
+      },
+      {
+        "key": "5fd1a9ebb688bf8a59a8",
+        "id": "understanding-02",
+        "task": "顧客・収益源・競合の説明テスト",
+        "keywords": []
+      },
+      {
+        "key": "23662358025b4ca87363",
+        "id": "understanding-03",
+        "task": "ビジネスモデルの説明テスト",
+        "keywords": []
+      },
+      {
+        "key": "b293b0aa8f569ccbe604",
+        "id": "understanding-04",
+        "task": "競合との差別化の深掘り",
+        "keywords": []
+      },
+      {
+        "key": "02719a263906ea0f78b9",
+        "id": "understanding-05",
+        "task": "企業の課題に対する仮説検証",
+        "keywords": [
+          "事業課題の深掘り",
+          "仮説の反証"
+        ]
+      },
+      {
+        "key": "868c029a7712e429dfc4",
+        "id": "understanding-06",
+        "task": "技術的な解決策の深掘り",
+        "keywords": []
+      },
+      {
+        "key": "1e58ee0f9819c2041722",
+        "id": "understanding-07",
+        "task": "企業理解の事実誤認の指摘",
+        "keywords": []
+      },
+      {
+        "key": "e4874ea7c9b3a6f40c62",
+        "id": "understanding-08",
+        "task": "説明の論理性・具体性の評価",
+        "keywords": []
+      },
+      {
+        "key": "671df062727427c86cad",
+        "id": "understanding-09",
+        "task": "口頭説明の練習／録音Evidenceの用意",
+        "keywords": []
+      },
+      {
+        "key": "9073a2c6f21eafa61ecd",
+        "id": "understanding-10",
+        "task": "既存基準による理解度評価",
+        "keywords": []
+      }
+    ]
+  },
+  {
+    "section": "4.3",
+    "category": "就職活動",
+    "subcategory": "自己分析・共通面接",
+    "tasks": [
+      {
+        "key": "b7a26d6f5487dd857472",
+        "id": "interview-01",
+        "task": "自己分析・経験の棚卸し",
+        "keywords": []
+      },
+      {
+        "key": "e6a70b389b972c6dd908",
+        "id": "interview-02",
+        "task": "エンジニア志望理由の壁打ち",
+        "keywords": []
+      },
+      {
+        "key": "f2a0fa98479b9e29caac",
+        "id": "interview-03",
+        "task": "バックエンド志望理由の壁打ち",
+        "keywords": []
+      },
+      {
+        "key": "3b1c0576c4fbca37cc5e",
+        "id": "interview-04",
+        "task": "就活軸の明確化",
+        "keywords": []
+      },
+      {
+        "key": "8e93cb6fb91c3c014bcb",
+        "id": "interview-05",
+        "task": "経歴・過去の意思決定の整理",
+        "keywords": []
+      },
+      {
+        "key": "b32df6d8d225a3a09af7",
+        "id": "interview-06",
+        "task": "面接回答の初稿作成",
+        "keywords": []
+      },
+      {
+        "key": "2a29f380714d89ed536c",
+        "id": "interview-07",
+        "task": "回答の論理構成の改善",
+        "keywords": []
+      },
+      {
+        "key": "d5d051fdbe1fe4ca92fb",
+        "id": "interview-08",
+        "task": "回答の簡潔化・自然な表現への修正",
+        "keywords": []
+      },
+      {
+        "key": "5c4ef7ea28658d109c1b",
+        "id": "interview-09",
+        "task": "通常の想定質問による模擬面接",
+        "keywords": []
+      },
+      {
+        "key": "118f44c8a71c5abb4537",
+        "id": "interview-10",
+        "task": "Why：理由・因果関係の深掘り",
+        "keywords": []
+      },
+      {
+        "key": "6bac5105b229492272f7",
+        "id": "interview-11",
+        "task": "Evidence：経験・根拠の深掘り",
+        "keywords": []
+      },
+      {
+        "key": "0fa36f9c48253faef7d2",
+        "id": "interview-12",
+        "task": "Counterfactual：反事実・代替案の深掘り",
+        "keywords": []
+      },
+      {
+        "key": "0e9f2ade2a72f53ba5ef",
+        "id": "interview-13",
+        "task": "回答間の矛盾の検出",
+        "keywords": [
+          "Consistency",
+          "整合性"
+        ]
+      },
+      {
+        "key": "e345b1bdb4ff5b05825d",
+        "id": "interview-14",
+        "task": "経歴書・過去の発言との照合",
+        "keywords": []
+      },
+      {
+        "key": "211e13884f018cd44a1f",
+        "id": "interview-15",
+        "task": "弱点の分析・補修",
+        "keywords": []
+      },
+      {
+        "key": "6c56c620fdc7f4a70990",
+        "id": "interview-16",
+        "task": "同一問題の閉資料再測定",
+        "keywords": []
+      },
+      {
+        "key": "ca0cff07a4f32c015e59",
+        "id": "interview-17",
+        "task": "未見の質問による再現性の検証",
+        "keywords": []
+      },
+      {
+        "key": "8069a25cc3925cbf56ce",
+        "id": "interview-18",
+        "task": "口頭回答・話し方の練習",
+        "keywords": []
+      },
+      {
+        "key": "e7a627ad565427327619",
+        "id": "interview-19",
+        "task": "最終的な回答の品質評価",
+        "keywords": [
+          "Specificity",
+          "具体性"
+        ]
+      }
+    ]
+  },
+  {
+    "section": "4.4",
+    "category": "就職活動",
+    "subcategory": "企業別面接・応募書類",
+    "tasks": [
+      {
+        "key": "3234072228ac3ab6ef6c",
+        "id": "application-01",
+        "task": "履歴書の記載事項の整理",
+        "keywords": []
+      },
+      {
+        "key": "906ae78bf53a3eaf0124",
+        "id": "application-02",
+        "task": "経歴書・自己PRの構成",
+        "keywords": []
+      },
+      {
+        "key": "2eaa798bd33df906500e",
+        "id": "application-03",
+        "task": "応募フォームの確認",
+        "keywords": []
+      },
+      {
+        "key": "bd80dbaec16acb2ed123",
+        "id": "application-04",
+        "task": "ESの初稿作成",
+        "keywords": []
+      },
+      {
+        "key": "1adaa56feb285d09ff74",
+        "id": "application-05",
+        "task": "企業別志望動機の構成",
+        "keywords": []
+      },
+      {
+        "key": "32dabae0746b41c19d72",
+        "id": "application-06",
+        "task": "志望軸と企業の接続の検証",
+        "keywords": []
+      },
+      {
+        "key": "3b368d1808f88c645aae",
+        "id": "application-07",
+        "task": "志望動機の事実確認",
+        "keywords": []
+      },
+      {
+        "key": "216880caa1efaf0ac1cd",
+        "id": "application-08",
+        "task": "企業別想定質問の作成",
+        "keywords": []
+      },
+      {
+        "key": "90a96da219769f2cb528",
+        "id": "application-09",
+        "task": "企業別の通常面接回答",
+        "keywords": []
+      },
+      {
+        "key": "d45e0dc02f79046be406",
+        "id": "application-10",
+        "task": "志望動機の深掘り",
+        "keywords": []
+      },
+      {
+        "key": "f2b3dce163e3b1794f32",
+        "id": "application-11",
+        "task": "競合他社ではない理由の深掘り",
+        "keywords": []
+      },
+      {
+        "key": "3e06862242fa49aad0c5",
+        "id": "application-12",
+        "task": "企業課題に対する提案の深掘り",
+        "keywords": []
+      },
+      {
+        "key": "90124c9cd670841d2f24",
+        "id": "application-13",
+        "task": "Portfolioの企業別説明の調整",
+        "keywords": []
+      },
+      {
+        "key": "2b028b2f3d8d4df78679",
+        "id": "application-14",
+        "task": "Portfolioと事業課題の接続",
+        "keywords": []
+      },
+      {
+        "key": "23e0b2423734466f4eee",
+        "id": "application-15",
+        "task": "AIによる実装と本人の貢献の区別",
+        "keywords": []
+      },
+      {
+        "key": "dd8da099f93489e7b99e",
+        "id": "application-16",
+        "task": "企業別Hard質問の模擬面接",
+        "keywords": []
+      },
+      {
+        "key": "ab6ea52389137d3ec829",
+        "id": "application-17",
+        "task": "企業別Readinessの判定",
+        "keywords": []
+      },
+      {
+        "key": "02a35165fae490bcf03f",
+        "id": "application-18",
+        "task": "応募書類の最終監査",
+        "keywords": []
+      },
+      {
+        "key": "51f7257d06e20fdf3c9a",
+        "id": "application-19",
+        "task": "応募の最終送信",
+        "keywords": []
+      }
+    ]
+  },
+  {
+    "section": "4.5",
+    "category": "Portfolio Ownership",
+    "subcategory": "Portfolio Ownership",
+    "tasks": [
+      {
+        "key": "24247f641735bc1e0125",
+        "id": "ownership-01",
+        "task": "Ownershipの再開位置確認",
+        "keywords": []
+      },
+      {
+        "key": "0cc5dfb19c1f863c2f8b",
+        "id": "ownership-02",
+        "task": "対象コード・関連ファイルの特定",
+        "keywords": []
+      },
+      {
+        "key": "130a7d2eddef0afd6a32",
+        "id": "ownership-03",
+        "task": "AU：コードの処理経路の追跡",
+        "keywords": []
+      },
+      {
+        "key": "5f85136082688419ae99",
+        "id": "ownership-04",
+        "task": "AU：HTTPステータス・入力・出力の予測",
+        "keywords": []
+      },
+      {
+        "key": "3b03d82060ee8457781b",
+        "id": "ownership-05",
+        "task": "AU：デバッガによる動作確認",
+        "keywords": []
+      },
+      {
+        "key": "2bf9433c4279d5f2210e",
+        "id": "ownership-06",
+        "task": "AU：潜在的な不具合の特定",
+        "keywords": []
+      },
+      {
+        "key": "fe98edbb648fe8be7ded",
+        "id": "ownership-07",
+        "task": "AU：データ整合性の検証",
+        "keywords": []
+      },
+      {
+        "key": "3ec6972417851d4c7ca1",
+        "id": "ownership-08",
+        "task": "AU：修正方針の検討",
+        "keywords": []
+      },
+      {
+        "key": "2a1cf6d8b5d34e4e62ef",
+        "id": "ownership-09",
+        "task": "AU：修正コードの記述",
+        "keywords": []
+      },
+      {
+        "key": "84320eae43cb489c3f16",
+        "id": "ownership-10",
+        "task": "AU：再現テストの実行",
+        "keywords": []
+      },
+      {
+        "key": "6dacbbc6435b29eaef0d",
+        "id": "ownership-11",
+        "task": "OW：閉資料での説明問題",
+        "keywords": []
+      },
+      {
+        "key": "6417679fd32e8f71acd6",
+        "id": "ownership-12",
+        "task": "OW：技術的な深掘り",
+        "keywords": []
+      },
+      {
+        "key": "20298bb88b788be6db43",
+        "id": "ownership-13",
+        "task": "OW：設計判断・代替案の説明",
+        "keywords": []
+      },
+      {
+        "key": "7f41a16d8bc5048de667",
+        "id": "ownership-14",
+        "task": "OW：誤答の原因分析",
+        "keywords": []
+      },
+      {
+        "key": "15ee714f792a76046463",
+        "id": "ownership-15",
+        "task": "OW：再測定",
+        "keywords": []
+      },
+      {
+        "key": "4ace942d071628e6f33c",
+        "id": "ownership-16",
+        "task": "未見の小変更",
+        "keywords": []
+      },
+      {
+        "key": "9e6f571c632ff6d79a25",
+        "id": "ownership-17",
+        "task": "Debug：原因特定・修正",
+        "keywords": []
+      },
+      {
+        "key": "738a61d8b48fe87b4a7d",
+        "id": "ownership-18",
+        "task": "白紙からの再実装",
+        "keywords": []
+      },
+      {
+        "key": "56af71624e03ff3c0c23",
+        "id": "ownership-19",
+        "task": "実装結果・テストの確認",
+        "keywords": []
+      },
+      {
+        "key": "2ac806b5ac226542f6e2",
+        "id": "ownership-20",
+        "task": "最終Ownership判定（演習担当と分離）",
+        "keywords": [
+          "独立したOwnership判定"
+        ]
+      },
+      {
+        "key": "07f997f5733df2fd4670",
+        "id": "ownership-21",
+        "task": "演習Evidenceの記録",
+        "keywords": []
+      }
+    ]
+  },
+  {
+    "section": "4.6",
+    "category": "ソフトウェア開発",
+    "subcategory": "ソフトウェア開発",
+    "tasks": [
+      {
+        "key": "f9383b0ca09e834fd55c",
+        "id": "development-01",
+        "task": "ユーザー課題の明確化",
+        "keywords": []
+      },
+      {
+        "key": "e462a608b5b6d6be5ea8",
+        "id": "development-02",
+        "task": "要件の壁打ち",
+        "keywords": [
+          "要件定義"
+        ]
+      },
+      {
+        "key": "a6641be6880dfe77944a",
+        "id": "development-03",
+        "task": "MVP範囲の最終判断",
+        "keywords": []
+      },
+      {
+        "key": "65163a93e93a1dc41205",
+        "id": "development-04",
+        "task": "機能仕様の作成",
+        "keywords": []
+      },
+      {
+        "key": "9834ccea1c2ec48e7f0c",
+        "id": "development-05",
+        "task": "技術スタックの選定",
+        "keywords": []
+      },
+      {
+        "key": "8fee0c373b6b2acb7b47",
+        "id": "development-06",
+        "task": "アーキテクチャ設計",
+        "keywords": []
+      },
+      {
+        "key": "343c6fab64a47a089142",
+        "id": "development-07",
+        "task": "DBスキーマ設計",
+        "keywords": []
+      },
+      {
+        "key": "c94c54d808c298c68fdd",
+        "id": "development-08",
+        "task": "API設計",
+        "keywords": []
+      },
+      {
+        "key": "f26c2dc11888e46d51fc",
+        "id": "development-09",
+        "task": "トランザクション・並行性の設計",
+        "keywords": []
+      },
+      {
+        "key": "af18e9c69d3ef28f2dc5",
+        "id": "development-10",
+        "task": "既存設計への反証",
+        "keywords": []
+      },
+      {
+        "key": "c32debf0781c8c1f5eb2",
+        "id": "development-11",
+        "task": "実装計画の作成",
+        "keywords": []
+      },
+      {
+        "key": "0c6b1640d1e18d46105e",
+        "id": "development-12",
+        "task": "バックエンド実装の支援（本人のコア実装をレビュー）",
+        "keywords": []
+      },
+      {
+        "key": "bc53ae76136837bbceb5",
+        "id": "development-13",
+        "task": "定型的なリファクタリング",
+        "keywords": []
+      },
+      {
+        "key": "88d07e5a2e8c7443ca7b",
+        "id": "development-14",
+        "task": "フロントエンドのデザイン",
+        "keywords": []
+      },
+      {
+        "key": "974a4aecdd96aad35c68",
+        "id": "development-15",
+        "task": "フロントエンド実装支援／委任済み実装",
+        "keywords": []
+      },
+      {
+        "key": "d46ed68d6235c8e817a2",
+        "id": "development-16",
+        "task": "小規模なバグ修正（本人の原因仮説後）",
+        "keywords": []
+      },
+      {
+        "key": "976513073db972bafd53",
+        "id": "development-17",
+        "task": "複雑な不具合の原因分析",
+        "keywords": []
+      },
+      {
+        "key": "082cc02dc27f80f39373",
+        "id": "development-18",
+        "task": "難解な不具合の解決",
+        "keywords": []
+      },
+      {
+        "key": "d46d9c7ee450b13b5b85",
+        "id": "development-19",
+        "task": "既存コードの品質監査",
+        "keywords": []
+      },
+      {
+        "key": "b2eab4fe284d4e14d840",
+        "id": "development-20",
+        "task": "異なる解決アプローチの探索",
+        "keywords": []
+      },
+      {
+        "key": "71d03446fc19d0623b91",
+        "id": "development-21",
+        "task": "セキュリティ監査",
+        "keywords": []
+      },
+      {
+        "key": "b24237d88c9989719fb9",
+        "id": "development-22",
+        "task": "本人が列挙したテストケースの漏れ確認",
+        "keywords": []
+      },
+      {
+        "key": "282c90543fd9a4059b39",
+        "id": "development-23",
+        "task": "本人のテスト実装レビュー／委任済み実行",
+        "keywords": []
+      },
+      {
+        "key": "c4c04dc64871a40ef972",
+        "id": "development-24",
+        "task": "本人の説明を基にしたREADME・技術文書の添削",
+        "keywords": []
+      },
+      {
+        "key": "a19c767729e038723ea5",
+        "id": "development-25",
+        "task": "PR作成・差分整理",
+        "keywords": []
+      },
+      {
+        "key": "22f9651deaa06e3f0998",
+        "id": "development-26",
+        "task": "CI・定型的な自動処理",
+        "keywords": []
+      }
+    ]
+  },
+  {
+    "section": "4.7",
+    "category": "CS基礎・コーディング選考",
+    "subcategory": "CS基礎・コーディング選考",
+    "tasks": [
+      {
+        "key": "b6e00dc6006d0ff4bae2",
+        "id": "cs-01",
+        "task": "用語・構文の確認",
+        "keywords": []
+      },
+      {
+        "key": "aa2ff5cbbae21e2d9c0c",
+        "id": "cs-02",
+        "task": "CS概念の初回理解",
+        "keywords": []
+      },
+      {
+        "key": "9607317fa1cca393880c",
+        "id": "cs-03",
+        "task": "HTTP・REST・Web基礎",
+        "keywords": []
+      },
+      {
+        "key": "fa42ef5aa4a3935ab7bf",
+        "id": "cs-04",
+        "task": "DB・SQL・正規化",
+        "keywords": []
+      },
+      {
+        "key": "daac0ad832392d3ff5d9",
+        "id": "cs-05",
+        "task": "データ構造の理解",
+        "keywords": []
+      },
+      {
+        "key": "bccddb530a303a0eaf92",
+        "id": "cs-06",
+        "task": "アルゴリズム・計算量",
+        "keywords": []
+      },
+      {
+        "key": "f41f5139def5310a0b40",
+        "id": "cs-07",
+        "task": "OS・並行処理の理解",
+        "keywords": []
+      },
+      {
+        "key": "745cfb45c0c3ad23f485",
+        "id": "cs-08",
+        "task": "セキュリティの基礎",
+        "keywords": []
+      },
+      {
+        "key": "27cdf059d8000b77ae53",
+        "id": "cs-09",
+        "task": "技術面接の問題への回答",
+        "keywords": []
+      },
+      {
+        "key": "00b3fb4f42481d4f8164",
+        "id": "cs-10",
+        "task": "技術面接の深掘り",
+        "keywords": []
+      },
+      {
+        "key": "53a4387f46c240215684",
+        "id": "cs-11",
+        "task": "説明の不足・概念誤認の指摘",
+        "keywords": []
+      },
+      {
+        "key": "89f37f511d9df6d3bb9c",
+        "id": "cs-12",
+        "task": "Python・C言語の白紙実装",
+        "keywords": []
+      },
+      {
+        "key": "7536261c930e4f5b7b82",
+        "id": "cs-13",
+        "task": "AtCoder初回解答",
+        "keywords": []
+      },
+      {
+        "key": "be19b6e44da64baacf7e",
+        "id": "cs-14",
+        "task": "AtCoder解答後の誤答分析",
+        "keywords": []
+      },
+      {
+        "key": "26571ea47a4c2ef90679",
+        "id": "cs-15",
+        "task": "計算量・最適解の比較",
+        "keywords": []
+      },
+      {
+        "key": "a2c2ca50f6108661f489",
+        "id": "cs-16",
+        "task": "未見の変形問題の生成",
+        "keywords": []
+      },
+      {
+        "key": "247d21f4464f93e00b90",
+        "id": "cs-17",
+        "task": "Level・Readinessの判定",
+        "keywords": []
+      }
+    ]
+  },
+  {
+    "section": "4.8",
+    "category": "放送大学",
+    "subcategory": "放送大学",
+    "tasks": [
+      {
+        "key": "a9a9d9789582ce7e46fd",
+        "id": "ouj-01",
+        "task": "講義資料・教科書の読解",
+        "keywords": []
+      },
+      {
+        "key": "ec0eb103d521a44c8c4d",
+        "id": "ouj-02",
+        "task": "講義内容の要約",
+        "keywords": []
+      },
+      {
+        "key": "483efbe17e769033cb5d",
+        "id": "ouj-03",
+        "task": "講義ノートの構造化",
+        "keywords": []
+      },
+      {
+        "key": "6d9fa4d90710838aa1a0",
+        "id": "ouj-04",
+        "task": "講義中の単純な疑問",
+        "keywords": []
+      },
+      {
+        "key": "28f7cc98c5ef917b60a3",
+        "id": "ouj-05",
+        "task": "線形代数の概念理解",
+        "keywords": []
+      },
+      {
+        "key": "e8ac8478c647929db44f",
+        "id": "ouj-06",
+        "task": "数式の導出・証明",
+        "keywords": []
+      },
+      {
+        "key": "1bf9b60e2d36f2ad3b27",
+        "id": "ouj-07",
+        "task": "知能システム・機械学習の理解",
+        "keywords": []
+      },
+      {
+        "key": "4f2d283dd3ca657a1282",
+        "id": "ouj-08",
+        "task": "データサイエンス・統計",
+        "keywords": []
+      },
+      {
+        "key": "101644ad1ffe43fe1690",
+        "id": "ouj-09",
+        "task": "ソフトウェア工学",
+        "keywords": []
+      },
+      {
+        "key": "c071bcbbb0de8ab4621f",
+        "id": "ouj-10",
+        "task": "C言語の構文確認",
+        "keywords": []
+      },
+      {
+        "key": "484e053c7adbd342347f",
+        "id": "ouj-11",
+        "task": "C言語のポインタ・メモリ理解",
+        "keywords": []
+      },
+      {
+        "key": "e8d50f5366fa20a15947",
+        "id": "ouj-12",
+        "task": "過去の学習内容との接続",
+        "keywords": []
+      },
+      {
+        "key": "e56b7b398fc49b4cb4d2",
+        "id": "ouj-13",
+        "task": "学習記録の整形・知識グラフとの照合",
+        "keywords": []
+      },
+      {
+        "key": "3a922b9b4b7960597299",
+        "id": "ouj-14",
+        "task": "確認問題・復習問題の生成",
+        "keywords": []
+      },
+      {
+        "key": "a2731d633b99bc5bc2db",
+        "id": "ouj-15",
+        "task": "閉資料での理解度測定",
+        "keywords": []
+      },
+      {
+        "key": "76cd304e81a719c69dce",
+        "id": "ouj-16",
+        "task": "自習問題の誤答原因分析",
+        "keywords": []
+      },
+      {
+        "key": "264f4013cb6d3f0afbca",
+        "id": "ouj-17",
+        "task": "レポートに関連する概念の学習",
+        "keywords": []
+      },
+      {
+        "key": "8c99942b1c7d2f5c6135",
+        "id": "ouj-18",
+        "task": "評価対象小テスト・単独作成義務のある課題・試験",
+        "keywords": [
+          "AI不使用",
+          "提出課題"
+        ]
+      },
+      {
+        "key": "db4ec62c1754f4734a11",
+        "id": "ouj-19",
+        "task": "履修計画の見直し",
+        "keywords": []
+      }
+    ]
+  },
+  {
+    "section": "4.9",
+    "category": "英語・IELTS",
+    "subcategory": "英語・IELTS",
+    "tasks": [
+      {
+        "key": "bffe73f44a5f6e3ecf1c",
+        "id": "english-01",
+        "task": "英単語の意味確認",
+        "keywords": []
+      },
+      {
+        "key": "49c3d5c635e8ee7ac29e",
+        "id": "english-02",
+        "task": "類義語・ニュアンスの比較",
+        "keywords": []
+      },
+      {
+        "key": "9c29468f0f46f2cbab1e",
+        "id": "english-03",
+        "task": "コロケーション・自然な表現",
+        "keywords": []
+      },
+      {
+        "key": "926b6d59d4db4d12c885",
+        "id": "english-04",
+        "task": "Anki用の例文生成",
+        "keywords": []
+      },
+      {
+        "key": "908a28ac682780e74a21",
+        "id": "english-05",
+        "task": "文法・語法の訂正",
+        "keywords": []
+      },
+      {
+        "key": "282666c74499214d538a",
+        "id": "english-06",
+        "task": "複雑な英文の構文解析",
+        "keywords": []
+      },
+      {
+        "key": "cee2053e84991eea2844",
+        "id": "english-07",
+        "task": "IELTS Readingの根拠分析",
+        "keywords": []
+      },
+      {
+        "key": "fd53603d7bff542dc639",
+        "id": "english-08",
+        "task": "Listening教材の整理・根拠箇所の確認",
+        "keywords": []
+      },
+      {
+        "key": "68c1ce77f56064339c0a",
+        "id": "english-09",
+        "task": "Writingの推定採点・弱点候補の分析",
+        "keywords": []
+      },
+      {
+        "key": "2110a15b0652fbe76a32",
+        "id": "english-10",
+        "task": "Writingの論理構成の改善",
+        "keywords": []
+      },
+      {
+        "key": "8c0d0007eb8a1640ff00",
+        "id": "english-11",
+        "task": "Writingの文法・語彙の改善",
+        "keywords": []
+      },
+      {
+        "key": "061117f4502f6d1e3aa2",
+        "id": "english-12",
+        "task": "Speakingの模擬試験",
+        "keywords": []
+      },
+      {
+        "key": "aa4d07dba85a570799bf",
+        "id": "english-13",
+        "task": "Speakingの深掘り質問",
+        "keywords": []
+      },
+      {
+        "key": "ce1486ab2b4c1fbe9462",
+        "id": "english-14",
+        "task": "Speaking書き起こしの内容・語彙・文法評価",
+        "keywords": []
+      },
+      {
+        "key": "1b02f3dc0fbe6f78f556",
+        "id": "english-15",
+        "task": "習得済み表現の想起テスト",
+        "keywords": []
+      },
+      {
+        "key": "32afbfeccd084c70392f",
+        "id": "english-16",
+        "task": "採用済みのカード連携・同期の保守",
+        "keywords": []
+      },
+      {
+        "key": "f8969175765538e407b9",
+        "id": "english-17",
+        "task": "英語学習計画の評価",
+        "keywords": []
+      }
+    ]
+  },
+  {
+    "section": "4.10",
+    "category": "OMSCS・大学院進学",
+    "subcategory": "OMSCS・大学院進学",
+    "tasks": [
+      {
+        "key": "b84cb751aead6bcf4007",
+        "id": "graduate-01",
+        "task": "出願要件の最新確認",
+        "keywords": []
+      },
+      {
+        "key": "bec2fedf1db4497e494e",
+        "id": "graduate-02",
+        "task": "複数大学・プログラムの比較",
+        "keywords": []
+      },
+      {
+        "key": "bb75e34c84afe0377c43",
+        "id": "graduate-03",
+        "task": "教員・研究領域の調査（必要な対象だけ）",
+        "keywords": []
+      },
+      {
+        "key": "49fc25f8c8057d27e8fe",
+        "id": "graduate-04",
+        "task": "履修科目・CS要件の照合",
+        "keywords": []
+      },
+      {
+        "key": "a8e8446773d0d84b43ef",
+        "id": "graduate-05",
+        "task": "推薦状の獲得戦略",
+        "keywords": []
+      },
+      {
+        "key": "24796a42e978a6d54388",
+        "id": "graduate-06",
+        "task": "推薦依頼メールの推敲",
+        "keywords": []
+      },
+      {
+        "key": "f1cd2df9d272d2625371",
+        "id": "graduate-07",
+        "task": "出願サイクルの判断",
+        "keywords": []
+      },
+      {
+        "key": "b3387f1cad632fe3e84c",
+        "id": "graduate-08",
+        "task": "就職・進学の機会費用比較",
+        "keywords": []
+      },
+      {
+        "key": "3eeaf3c31269a2a0e7d7",
+        "id": "graduate-09",
+        "task": "Resume・CVの作成",
+        "keywords": []
+      },
+      {
+        "key": "13fca02f9691c86a3fb2",
+        "id": "graduate-10",
+        "task": "Supplemental Questionsの構成",
+        "keywords": []
+      },
+      {
+        "key": "e9c469d5284667b15b8b",
+        "id": "graduate-11",
+        "task": "英文の最終推敲",
+        "keywords": []
+      },
+      {
+        "key": "3e36ac91d1b0099346fb",
+        "id": "graduate-12",
+        "task": "出願書類の事実・整合性監査",
+        "keywords": []
+      }
+    ]
+  },
+  {
+    "section": "4.11",
+    "category": "キャリア・プロジェクト管理",
+    "subcategory": "キャリア・プロジェクト管理",
+    "tasks": [
+      {
+        "key": "49ad28a9d71529fc48a6",
+        "id": "management-01",
+        "task": "日次タスクの参照",
+        "keywords": []
+      },
+      {
+        "key": "c346341f514a4fb37301",
+        "id": "management-02",
+        "task": "日次進捗の集計",
+        "keywords": []
+      },
+      {
+        "key": "5b0bfd58a000da236236",
+        "id": "management-03",
+        "task": "GitHub・Notionからの事実取得",
+        "keywords": []
+      },
+      {
+        "key": "54bac298c841be489a5d",
+        "id": "management-04",
+        "task": "正本の内容・状態の照合",
+        "keywords": []
+      },
+      {
+        "key": "c1ada4f70a1072631e7a",
+        "id": "management-05",
+        "task": "日次計画のレビュー",
+        "keywords": []
+      },
+      {
+        "key": "851fa64c235692a13038",
+        "id": "management-06",
+        "task": "領域別の優先順位判断",
+        "keywords": []
+      },
+      {
+        "key": "f5c79b17c0384ebe8606",
+        "id": "management-07",
+        "task": "キャリア全体の優先順位判断",
+        "keywords": []
+      },
+      {
+        "key": "ddd015ff8176f8aaad39",
+        "id": "management-08",
+        "task": "長期戦略の壁打ち",
+        "keywords": []
+      },
+      {
+        "key": "c155bf89b87a4e33dcd0",
+        "id": "management-09",
+        "task": "既存方針の反証・妥当性検証",
+        "keywords": []
+      },
+      {
+        "key": "7f7e5389a5799d938e66",
+        "id": "management-10",
+        "task": "必要性が確かめられた管理構造変更の検討",
+        "keywords": []
+      },
+      {
+        "key": "f291008d6f2890e4aeb4",
+        "id": "management-11",
+        "task": "週次計画の生成・改訂",
+        "keywords": [
+          "週次レビュー",
+          "計画改訂"
+        ]
+      },
+      {
+        "key": "2a00eb5d963d2b49e205",
+        "id": "management-12",
+        "task": "要件状態の正本更新",
+        "keywords": [
+          "GitHub正本更新"
+        ]
+      },
+      {
+        "key": "91a8fa9d3270445b7a5c",
+        "id": "management-13",
+        "task": "管理ファイル間の矛盾検出",
+        "keywords": []
+      },
+      {
+        "key": "e31fe2316eb56bfb1ac2",
+        "id": "management-14",
+        "task": "Notionへの成果物保存（書込接続がある環境）",
+        "keywords": []
+      },
+      {
+        "key": "689f25191f3d116e06b1",
+        "id": "management-15",
+        "task": "大規模な資料の横断検索",
+        "keywords": []
+      },
+      {
+        "key": "d96c524f88ff98043745",
+        "id": "management-16",
+        "task": "管理スクリプトの実装",
+        "keywords": []
+      },
+      {
+        "key": "5ebfa99e3acbc752e9f1",
+        "id": "management-17",
+        "task": "決定論的な期限計算・同期",
+        "keywords": []
+      },
+      {
+        "key": "95a5cf744f6b4f10133a",
+        "id": "management-18",
+        "task": "求人・外部締切の監視",
+        "keywords": []
+      }
+    ]
+  }
+]

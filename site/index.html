@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="作業別に生成AI、モデル、思考量、代替候補を確認する。">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>AI Selector</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" type="module"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <h1>AI Selector</h1>
+      <button id="reset" type="button">リセット</button>
+    </header>
+    <section class="controls" aria-label="作業を探す">
+      <div class="field"><label for="search">作業・キーワードを検索</label><input type="search" id="search" placeholder="例：反証、SQL、Writing" autocomplete="off"></div>
+      <div class="field"><label for="domain">作業領域</label><select id="domain" disabled><option value="">すべての領域</option></select></div>
+      <div class="field task"><label for="task">具体的な作業</label><select id="task" aria-describedby="matches" disabled><option value="">選択してください</option></select></div>
+      <div class="field"><label for="service">利用サービスで絞る</label><select id="service" disabled><option value="">すべてのサービス</option></select></div>
+    </section>
+    <p id="matches" class="quiet match" role="status">設定を読み込んでいます。</p>
+    <section id="result" aria-labelledby="task-name" hidden>
+      <div class="result-head"><h2 id="task-name"></h2><button type="button" id="copy">設定をコピー</button></div>
+      <div class="recommendations" id="recommendations"></div>
+      <details id="details">
+        <summary>選定理由・切替条件・本人の担当範囲</summary>
+        <dl id="explanations"></dl>
+        <div id="sources" class="references"></div>
+      </details>
+      <p class="quiet metadata" id="metadata"></p>
+    </section>
+    <p class="quiet" id="clipboard-status" role="status"></p>
+  </main>
+  <template id="recommendation">
+    <article class="card">
+      <p class="rank"></p>
+      <h3 class="provider"></h3>
+      <div class="setting"><span class="model"></span><span class="reasoning"></span></div>
+      <p class="feature"></p>
+      <p class="annotation" hidden></p>
+      <a class="service-link" target="_blank" rel="noopener noreferrer" hidden>公式サービスを開く</a>
+    </article>
+  </template>
+  <dialog id="copy-dialog" aria-labelledby="copy-title">
+    <h2 id="copy-title">推奨設定をコピー</h2>
+    <label for="copy-text">クリップボードが許可されていない場合は、選択したテキストを手動でコピーしてください。</label>
+    <textarea id="copy-text" readonly rows="9" autofocus></textarea>
+    <button type="button" id="close-dialog">閉じる</button>
+  </dialog>
+</body>
+</html>

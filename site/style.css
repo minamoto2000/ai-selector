@@ -1,0 +1,87 @@
+:root {
+  color-scheme: light dark;
+  font: 100%/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Yu Gothic UI", "Meiryo", sans-serif;
+  --bg: #f6f8fa;
+  --panel: #fff;
+  --ink: #152132;
+  --quiet: #4b5b6e;
+  --line: #a0afbe;
+  --accent: #075b57;
+  --accent-panel: #e8f5ef;
+  --focus: #1560b3;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111923;
+    --panel: #1a2532;
+    --ink: #eef4fb;
+    --quiet: #bbcada;
+    --line: #728598;
+    --accent: #8fe4ca;
+    --accent-panel: #173630;
+    --focus: #9ac8ff;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; color: var(--ink); background: var(--bg); }
+main { max-width: 58rem; padding: clamp(.75rem, 3vw, 1.5rem); margin-inline: auto; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 1.55rem; letter-spacing: -.035em; }
+h2 { font-size: 1.2rem; overflow-wrap: anywhere; }
+h3 { font-size: clamp(1.12rem, 3vw, 1.4rem); }
+.masthead, .result-head { display: flex; justify-content: space-between; align-items: center; gap: .7rem; }
+.masthead { padding-bottom: .65rem; border-bottom: 2px solid var(--ink); margin-bottom: .85rem; }
+.controls { display: grid; grid-template-columns: 1.5fr 1fr; gap: .65rem .85rem; }
+.field { min-width: 0; }
+label { display: block; font-size: .875rem; font-weight: 650; margin-bottom: .23rem; }
+input, select, textarea, button {
+  font: inherit;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  min-height: 2.75rem;
+  padding: .4rem .65rem;
+}
+input, select, textarea { width: 100%; min-width: 0; }
+select { appearance: none; padding-inline-end: 2rem; background: var(--panel) no-repeat right .8rem center; }
+.field:has(select) { position: relative; }
+.field:has(select)::after {
+  content: ""; position: absolute; pointer-events: none; right: .85rem; bottom: 1.15rem;
+  width: .4rem; height: .4rem; border-right: 2px solid var(--quiet); border-bottom: 2px solid var(--quiet);
+  transform: rotate(45deg);
+}
+button { color: var(--accent); font-size: .875rem; font-weight: 650; cursor: pointer; }
+button:hover { background: var(--accent-panel); }
+a { color: var(--accent); }
+:where(a,button,input,select,summary,textarea):focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.quiet { color: var(--quiet); font-size: .85rem; }
+.match { margin: .4rem 0 .8rem; }
+.recommendations { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .7rem; margin-block: .55rem; }
+.card { padding: .8rem; background: var(--panel); border: 1px solid var(--line); border-radius: .55rem; min-width: 0; overflow-wrap: anywhere; }
+.card:first-child { border-color: var(--accent); background: var(--accent-panel); }
+.rank { color: var(--quiet); font-size: .82rem; font-weight: 700; }
+.setting { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .55rem; margin: .22rem 0; }
+.model { font-size: 1.03rem; font-weight: 700; }
+.reasoning { color: var(--accent); border: 1px solid currentColor; border-radius: .28rem; padding-inline: .35rem; font-size: .88rem; font-weight: 700; }
+.feature, .annotation { font-size: .875rem; }
+.annotation { font-weight: 650; margin-block-start: .3rem; }
+.service-link { display: inline-block; font-size: .875rem; margin-top: .35rem; padding-block: .25rem; text-underline-offset: .15em; }
+details { border-block: 1px solid var(--line); padding-block: .35rem; }
+summary { font-size: .9rem; padding-block: .3rem; cursor: pointer; font-weight: 650; }
+dl { margin: .4rem 0; }
+dt { font-weight: 650; }
+dd { margin: 0 0 .5rem; }
+.references { display: flex; gap: .35rem .85rem; flex-wrap: wrap; font-size: .875rem; margin-block: .4rem; }
+.metadata { margin-top: .48rem; }
+#clipboard-status:not(:empty) { margin-top: .35rem; }
+dialog { background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: .5rem; width: min(90vw, 32rem); }
+dialog::backdrop { background: #0008; }
+dialog textarea { margin: .4rem 0; resize: vertical; }
+@media (max-width: 37rem) {
+  .controls, .recommendations { grid-template-columns: minmax(0, 1fr); gap: .55rem; }
+  .field.task { grid-row: 3; }
+}

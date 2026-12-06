@@ -1,55 +1,792 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="作業別に生成AI、モデル、思考量、代替候補を確認する。">
-  <meta name="color-scheme" content="light dark">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
-  <title>AI Selector</title>
-  <link rel="stylesheet" href="./style.css">
-  <script src="./app.js" type="module"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI選択シミュレーター（2026年12月運用基準）</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --border: #d0d7de;
+      --text: #1f2328;
+      --muted: #59636e;
+      --accent: #0969da;
+      --accent-hover: #0550ae;
+      --prio-s-bg: #ffebe9; --prio-s-fg: #cf222e; --prio-s-bd: #ff8182;
+      --prio-a-bg: #fff8c5; --prio-a-fg: #9a6700; --prio-a-bd: #d4a72c;
+      --prio-b-bg: #ddf4ff; --prio-b-fg: #0969da; --prio-b-bd: #54aeff;
+      --prio-c-bg: #dafbe1; --prio-c-fg: #1a7f37; --prio-c-bd: #4ac26b;
+      --warn-bg: #fff8c5; --warn-bd: #d4a72c; --warn-fg: #6a4600;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 14px;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    header p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .container { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+    }
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 15px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .preset-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 5px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .preset-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 560px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .field.full { grid-column: 1 / -1; }
+    label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    select {
+      width: 100%;
+      padding: 7px 8px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+    }
+    select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+      border: 1px solid;
+    }
+    .prio-S { background: var(--prio-s-bg); color: var(--prio-s-fg); border-color: var(--prio-s-bd); }
+    .prio-A { background: var(--prio-a-bg); color: var(--prio-a-fg); border-color: var(--prio-a-bd); }
+    .prio-B { background: var(--prio-b-bg); color: var(--prio-b-fg); border-color: var(--prio-b-bd); }
+    .prio-C { background: var(--prio-c-bg); color: var(--prio-c-fg); border-color: var(--prio-c-bd); }
+    .guard-box {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-bd);
+      color: var(--warn-fg);
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      display: none;
+    }
+    .guard-box ul {
+      margin: 4px 0 0 18px;
+      padding: 0;
+    }
+    .primary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 560px) {
+      .primary-grid { grid-template-columns: 1fr; }
+    }
+    .metric {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+    }
+    .metric-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .metric-value {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-word;
+    }
+    .detail-block {
+      margin-bottom: 14px;
+    }
+    .detail-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .detail-body {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+    .detail-body ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      align-items: center;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .copy-status {
+      font-size: 12px;
+      color: var(--prio-c-fg);
+      font-weight: 600;
+    }
+    footer {
+      max-width: 1240px;
+      margin: 0 auto 24px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
 </head>
 <body>
-  <main>
-    <header class="masthead">
-      <h1>AI Selector</h1>
-      <button id="reset" type="button">リセット</button>
-    </header>
-    <section class="controls" aria-label="作業を探す">
-      <div class="field"><label for="search">作業・キーワードを検索</label><input type="search" id="search" placeholder="例：反証、SQL、Writing" autocomplete="off"></div>
-      <div class="field"><label for="domain">作業領域</label><select id="domain" disabled><option value="">すべての領域</option></select></div>
-      <div class="field task"><label for="task">具体的な作業</label><select id="task" aria-describedby="matches" disabled><option value="">選択してください</option></select></div>
-      <div class="field"><label for="service">利用サービスで絞る</label><select id="service" disabled><option value="">すべてのサービス</option></select></div>
-    </section>
-    <p id="matches" class="quiet match" role="status">設定を読み込んでいます。</p>
-    <section id="result" aria-labelledby="task-name" hidden>
-      <div class="result-head"><h2 id="task-name"></h2><button type="button" id="copy">設定をコピー</button></div>
-      <div class="recommendations" id="recommendations"></div>
-      <details id="details">
-        <summary>選定理由・切替条件・本人の担当範囲</summary>
-        <dl id="explanations"></dl>
-        <div id="sources" class="references"></div>
-      </details>
-      <p class="quiet metadata" id="metadata"></p>
-    </section>
-    <p class="quiet" id="clipboard-status" role="status"></p>
-  </main>
-  <template id="recommendation">
-    <article class="card">
-      <p class="rank"></p>
-      <h3 class="provider"></h3>
-      <div class="setting"><span class="model"></span><span class="reasoning"></span></div>
-      <p class="feature"></p>
-      <p class="annotation" hidden></p>
-      <a class="service-link" target="_blank" rel="noopener noreferrer" hidden>公式サービスを開く</a>
-    </article>
-  </template>
-  <dialog id="copy-dialog" aria-labelledby="copy-title">
-    <h2 id="copy-title">推奨設定をコピー</h2>
-    <label for="copy-text">クリップボードが許可されていない場合は、選択したテキストを手動でコピーしてください。</label>
-    <textarea id="copy-text" readonly rows="9" autofocus></textarea>
-    <button type="button" id="close-dialog">閉じる</button>
-  </dialog>
+
+<header>
+  <h1>AI選択シミュレーター（2026年12月運用基準）</h1>
+  <p>作業条件・利用枠状態・24時間以内の重要予定から、5段階決定木で推奨モデル・思考量・代替候補・昇格条件を算出する。</p>
+</header>
+
+<main class="container">
+  <!-- 入力パネル -->
+  <section class="card">
+    <h2>入力条件（11項目＋契約プラン帯）</h2>
+
+    <div class="presets" aria-label="作業プリセット">
+      <button type="button" class="preset-btn" data-preset="es">ES構成・推敲</button>
+      <button type="button" class="preset-btn" data-preset="counter">面接回答の反証</button>
+      <button type="button" class="preset-btn" data-preset="research">企業・業界研究</button>
+      <button type="button" class="preset-btn" data-preset="design">DB・API設計</button>
+      <button type="button" class="preset-btn" data-preset="impl">通常コード実装</button>
+      <button type="button" class="preset-btn" data-preset="review">PRコードレビュー</button>
+      <button type="button" class="preset-btn" data-preset="ielts">IELTS演習</button>
+      <button type="button" class="preset-btn" data-preset="routine">定型メール・雑務</button>
+    </div>
+
+    <div class="form-grid">
+      <div class="field full">
+        <label for="plan">契約プラン帯</label>
+        <select id="plan">
+          <option value="std20" selected>$20標準帯（Google AI Pro + Claude Pro + ChatGPT Plus）</option>
+          <option value="claude100">$100帯：Claude Max軸（Fable 5.2標準利用可）+ 他社$20帯</option>
+          <option value="google100">$100帯：Google AI Ultra 5x軸（アプリCarbon解禁）+ 他社$20帯</option>
+          <option value="openai100">$100帯：ChatGPT Pro 100軸（Extra High / 5h撤廃）+ 他社$20帯</option>
+          <option value="free">無料・エントリー帯（Google AI Pro単体またはFree中心）</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="task">1. 基本作業</label>
+        <select id="task">
+          <option value="info">情報収集</option>
+          <option value="struct">理解・構造化</option>
+          <option value="hypo">仮説構築</option>
+          <option value="critic">批判・検証</option>
+          <option value="gen" selected>成果物生成</option>
+          <option value="train">能力測定・訓練</option>
+          <option value="exec">実行・管理</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="domain">2. 対象領域</label>
+        <select id="domain">
+          <option value="lang">自然言語・文章</option>
+          <option value="self">自己分析・意思決定</option>
+          <option value="biz">ビジネス・事業分析</option>
+          <option value="math">数学・形式論理</option>
+          <option value="cs">コンピュータサイエンス</option>
+          <option value="sw" selected>ソフトウェア設計・実装</option>
+          <option value="sci">科学・統計・データ</option>
+          <option value="ext">外部情報・最新情報</option>
+          <option value="pm">プロジェクト管理</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="diff">3. 難易度</label>
+        <select id="diff">
+          <option value="low">低（定型処理・単純確認）</option>
+          <option value="mid" selected>中（標準推論・複数情報統合）</option>
+          <option value="high">高（複雑推論・曖昧・複数制約）</option>
+          <option value="max">最高（高度専門・多段階・重大判断）</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="quality">4. 必要品質</label>
+        <select id="quality">
+          <option value="low">ドラフト可（低）</option>
+          <option value="mid" selected>実務標準（中）</option>
+          <option value="high">提出・本番水準（高）</option>
+          <option value="max">審査・不可逆意思決定水準（最高）</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="impact">5. 失敗時の影響</label>
+        <select id="impact">
+          <option value="low">低（容易に修正可）</option>
+          <option value="mid" selected>中（一定の手戻り）</option>
+          <option value="high">高（他成果物へ波及）</option>
+          <option value="critical">重大（採用・進路・基盤設計）</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="freq">6. 作業頻度</label>
+        <select id="freq">
+          <option value="low">単発・低</option>
+          <option value="mid" selected>中</option>
+          <option value="high">高（毎日反復）</option>
+        </select>
+      </div>
+
+      <div class="field full">
+        <label for="tool">7. 必要な外部ツール</label>
+        <select id="tool">
+          <option value="none">なし（通常チャット）</option>
+          <option value="web">Web検索・深掘り調査</option>
+          <option value="rag">大量資料固定RAG（IR・論文・PDF群）</option>
+          <option value="agent" selected>ローカルファイル・CLI・IDE・テスト実行</option>
+          <option value="template">テンプレート厳守資料生成（スライド・Excel等）</option>
+        </select>
+      </div>
+
+      <div class="field full">
+        <label for="context">8. 現在のコンテキスト</label>
+        <select id="context">
+          <option value="new" selected>新規（0）</option>
+          <option value="short">継続中・短〜中（〜50K目安）</option>
+          <option value="bloated">継続中・長尺（肥大・指示忘れ兆候あり）</option>
+          <option value="ultra">超長文（25万トークン超）</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="quota">9. 利用枠の残量</label>
+        <select id="quota">
+          <option value="normal" selected>通常（5h残50%以上）</option>
+          <option value="warn">警戒（残20〜50%）</option>
+          <option value="tight">逼迫（残20%未満）</option>
+          <option value="empty">枯渇（上限到達）</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="reset">10. 次回リセットまでの時間</label>
+        <select id="reset">
+          <option value="soon">30分以内</option>
+          <option value="hours" selected>30分〜5時間</option>
+          <option value="days">週次リセットまで数日</option>
+        </select>
+      </div>
+
+      <div class="field full">
+        <label for="upcoming">11. 今後24時間以内のSランク重要作業予定</label>
+        <select id="upcoming">
+          <option value="no" selected>なし</option>
+          <option value="yes">あり（最終面接・重要設計・締切提出など）</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- 出力パネル -->
+  <section class="card" aria-live="polite">
+    <div class="result-header">
+      <h2 style="border:none; padding:0; margin:0;">算出結果（7項目）</h2>
+      <span id="out-priority" class="badge prio-B">優先度 B</span>
+    </div>
+
+    <div id="guard-box" class="guard-box">
+      <strong>先行ガード・制約警告（Step 0）</strong>
+      <ul id="guard-list"></ul>
+    </div>
+
+    <div class="primary-grid">
+      <div class="metric">
+        <div class="metric-label">1. 推奨サービス</div>
+        <div id="out-service" class="metric-value">-</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">2. 推奨モデル</div>
+        <div id="out-model" class="metric-value">-</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">3. 推奨思考量</div>
+        <div id="out-effort" class="metric-value">-</div>
+      </div>
+    </div>
+
+    <div class="detail-block">
+      <div class="detail-title">4. 代替候補（独立プール／フォールバック）</div>
+      <div id="out-alt" class="detail-body">-</div>
+    </div>
+
+    <div class="detail-block">
+      <div class="detail-title">6. 選定理由</div>
+      <div id="out-reason" class="detail-body">-</div>
+    </div>
+
+    <div class="detail-block">
+      <div class="detail-title">7. 昇格・降格条件（観測可能なトリガー）</div>
+      <div id="out-triggers" class="detail-body">-</div>
+    </div>
+
+    <div class="actions">
+      <button type="button" id="copy-log-btn" class="btn-primary">第8章 1行ログ用テンプレートをコピー</button>
+      <span id="copy-status" class="copy-status"></span>
+    </div>
+  </section>
+</main>
+
+<footer>
+  基準：2026年12月6日時点の運用戦略（中位モデル標準化・独立プール分散・Max/UltraはXhigh不合格かつ客観判定可能時のみ許可）。
+</footer>
+
+<script>
+  const els = {
+    plan: document.getElementById('plan'),
+    task: document.getElementById('task'),
+    domain: document.getElementById('domain'),
+    diff: document.getElementById('diff'),
+    quality: document.getElementById('quality'),
+    impact: document.getElementById('impact'),
+    freq: document.getElementById('freq'),
+    tool: document.getElementById('tool'),
+    context: document.getElementById('context'),
+    quota: document.getElementById('quota'),
+    reset: document.getElementById('reset'),
+    upcoming: document.getElementById('upcoming'),
+    outPriority: document.getElementById('out-priority'),
+    guardBox: document.getElementById('guard-box'),
+    guardList: document.getElementById('guard-list'),
+    outService: document.getElementById('out-service'),
+    outModel: document.getElementById('out-model'),
+    outEffort: document.getElementById('out-effort'),
+    outAlt: document.getElementById('out-alt'),
+    outReason: document.getElementById('out-reason'),
+    outTriggers: document.getElementById('out-triggers'),
+    copyBtn: document.getElementById('copy-log-btn'),
+    copyStatus: document.getElementById('copy-status')
+  };
+
+  const PRESETS = {
+    es: { task: 'gen', domain: 'lang', diff: 'high', quality: 'high', impact: 'high', freq: 'mid', tool: 'none', context: 'new' },
+    counter: { task: 'critic', domain: 'self', diff: 'high', quality: 'max', impact: 'critical', freq: 'mid', tool: 'none', context: 'new' },
+    research: { task: 'info', domain: 'biz', diff: 'high', quality: 'high', impact: 'mid', freq: 'mid', tool: 'web', context: 'new' },
+    design: { task: 'gen', domain: 'sw', diff: 'max', quality: 'max', impact: 'critical', freq: 'low', tool: 'agent', context: 'new' },
+    impl: { task: 'gen', domain: 'sw', diff: 'mid', quality: 'mid', impact: 'mid', freq: 'high', tool: 'agent', context: 'new' },
+    review: { task: 'critic', domain: 'sw', diff: 'high', quality: 'high', impact: 'high', freq: 'mid', tool: 'agent', context: 'new' },
+    ielts: { task: 'train', domain: 'lang', diff: 'mid', quality: 'mid', impact: 'mid', freq: 'high', tool: 'none', context: 'new' },
+    routine: { task: 'exec', domain: 'pm', diff: 'low', quality: 'low', impact: 'low', freq: 'high', tool: 'none', context: 'new' }
+  };
+
+  function evaluate() {
+    const v = {
+      plan: els.plan.value,
+      task: els.task.value,
+      domain: els.domain.value,
+      diff: els.diff.value,
+      quality: els.quality.value,
+      impact: els.impact.value,
+      freq: els.freq.value,
+      tool: els.tool.value,
+      context: els.context.value,
+      quota: els.quota.value,
+      reset: els.reset.value,
+      upcoming: els.upcoming.value
+    };
+
+    const guards = [];
+    const triggers = [];
+    let service = '';
+    let model = '';
+    let effort = '';
+    let alt = '';
+    let priority = 'B';
+    let reason = '';
+
+    const isS = (v.impact === 'critical' && (v.diff === 'high' || v.diff === 'max' || v.quality === 'max'));
+    const isA = (!isS && (v.impact === 'high' || v.diff === 'high' || v.quality === 'high'));
+    const isC = (v.diff === 'low' && v.impact === 'low' && v.quality === 'low');
+
+    if (isS) priority = 'S';
+    else if (isA) priority = 'A';
+    else if (isC) priority = 'C';
+    else priority = 'B';
+
+    // Step 0: 先行ガード判定
+    const avoidOpenAI = (v.context === 'ultra');
+    if (avoidOpenAI) {
+      guards.push('入力25万トークン超のためOpenAI（272Kトークン超で入力2倍・出力1.5倍割増）を回避し、1M一律のGeminiまたはClaudeへ限定する。');
+    }
+    if (v.context === 'bloated') {
+      guards.push('長尺スレッドの肥大・指示忘れ兆候あり。モデル昇格より先に「合意事項を300字で要約して新スレッドへ分割」またはエージェントの /clear・/compact を実行すること。');
+    } else if (v.context === 'short' && (v.impact === 'low' || v.impact === 'mid')) {
+      guards.push('継続中（短〜中）かつ失敗影響が低〜中のため、文脈喪失を避け原則として現在セッションのモデルを維持し、必要時のみ思考量を1段上げる。');
+    }
+
+    const conserveUpper = (v.upcoming === 'yes' && (v.impact === 'low' || v.impact === 'mid'));
+    if (conserveUpper) {
+      guards.push('24時間以内にSランク重要作業が予定されているため、上位モデル（Fable 5.2 / Astra / Carbon / Opus 5.5 High以上）の投入を凍結し、消費優先度をB/Cへ制限する。');
+      if (priority === 'A') priority = 'B';
+    }
+
+    // Step 1 & Step 2: 外部ツールおよび作業×領域×難易度ルーティング
+    if (v.tool === 'rag') {
+      service = 'Gemini Notebook';
+      model = 'Gemini系（資料固定RAG）';
+      effort = '自動（ソース限定）';
+      alt = 'Geminiアプリ Gemini 4 Neon (High)（1Mコンテキスト枠）';
+      reason = '独立プールで動作し、アップロード資料に根拠を限定できるため、他社枠を消費せず大量資料の読解・比較を安定処理できる。';
+      if (priority === 'S') priority = 'A';
+    } else if (v.tool === 'web') {
+      if (v.diff === 'low' || (v.diff === 'mid' && !isS)) {
+        service = avoidOpenAI ? 'Geminiアプリ' : 'ChatGPT通常チャット';
+        model = avoidOpenAI ? 'Gemini 4 Hydrogen' : 'GPT-6.2（通常版）';
+        effort = avoidOpenAI ? 'Medium' : 'Instant（枠消費ゼロ）';
+        alt = avoidOpenAI ? 'Geminiアプリ Gemini 4 Neon (Medium)' : 'Geminiアプリ Gemini 4 Hydrogen (Medium)';
+        priority = 'C';
+        reason = '単発・標準の外部調査は枠消費ゼロのChatGPT Instant（または高速なHydrogen）で十分であり、上位枠を温存すべきである。';
+      } else {
+        service = (v.quality === 'max' && !avoidOpenAI) ? 'ChatGPT Deep Research' : 'Gemini Deep Research';
+        model = (service === 'ChatGPT Deep Research') ? '自律調査パイプライン' : 'Gemini 4系 Deep Research';
+        effort = '自動（調査計画を事前編集）';
+        alt = (service === 'ChatGPT Deep Research')
+          ? 'Gemini Deep Research（速度・鮮度重視）＋ Gemini Notebook格納'
+          : 'ChatGPT Deep Research（構造化・信頼サイト限定）または Claude Research';
+        reason = '網羅調査はDeep Researchで一次情報を回収し、出力をそのままGemini Notebookへ格納することで以降の分析コストを分離できる。';
+      }
+    } else if (v.tool === 'template' && !avoidOpenAI) {
+      service = 'ChatGPT Work';
+      model = (isS && !conserveUpper) ? 'GPT-6.2 Astra' : 'GPT-6.2 Sol';
+      effort = isS ? 'High' : 'Medium';
+      alt = 'Claude通常チャット Opus 5.5 (Medium〜High) で骨子作成後に手動整形';
+      reason = 'テンプレート厳守のスライド・Excel・報告書生成ではChatGPT Work（Sol/Astra）の再現性が高い。';
+    } else if (v.tool === 'agent') {
+      if (v.task === 'critic') {
+        // コードレビュー・設計レビュー
+        service = avoidOpenAI ? 'Claude Code' : 'Codex';
+        model = avoidOpenAI
+          ? (isS && v.plan === 'claude100' && !conserveUpper ? 'Claude Fable 5.2' : 'Claude Opus 5.5')
+          : (isS && !conserveUpper ? 'GPT-6.2 Astra' : 'GPT-6.2 Sol');
+        effort = 'High（Medium禁止）';
+        alt = avoidOpenAI
+          ? 'Antigravity Claude Opus 5.5 (High)（パートナー別メーター）'
+          : 'Claude Code Opus 5.5 (High) または Sonnet 5.5 (High)（※実装と別プロバイダでクロス検証）';
+        reason = 'レビューはMediumで思考不足による見落としが発生するためHigh以上が必須。実装と別プロバイダを使うことで同系モデルの盲点を補える。';
+      } else if (v.task === 'exec' && v.domain === 'pm') {
+        service = 'Claude Code';
+        model = 'Claude Sonnet 5.5';
+        effort = 'Low〜Medium';
+        alt = 'ChatGPT通常チャット GPT-6.2 Instant / 無料Gemini Task';
+        priority = 'C';
+        reason = 'ローカルMarkdown（NOW.md等）を用いた状態管理は知能よりファイル一貫性が重要であり、軽量設定で最小消費に抑える。';
+      } else if (isS && !conserveUpper) {
+        // 不可逆設計・難解バグ
+        service = (v.plan === 'free') ? 'Antigravity' : 'Claude Code';
+        model = (v.plan === 'claude100') ? 'Claude Fable 5.2'
+          : (v.plan === 'free' ? 'Gemini 4 Neon' : 'Claude Opus 5.5');
+        effort = (v.diff === 'max') ? 'High〜Xhigh' : 'High';
+        alt = 'Antigravity Gemini 4 Carbon (High) / Antigravity Claude Opus 5.5 (High) / Codex GPT-6.2 Astra (High)';
+        reason = '不可逆な設計・複数サービス横断バグは手戻り損失が重大であり、Sランク枠を投入した上で別社モデルによる設計レビューを挟むのが合理的である。';
+      } else if (v.diff === 'low' && v.impact === 'low') {
+        service = 'Antigravity';
+        model = 'Gemini 4 Hydrogen';
+        effort = 'Medium';
+        alt = 'Codex GPT-6.2 Sol (Low〜Medium) / Claude Code Sonnet 5.5 (Low)';
+        priority = 'C';
+        reason = '定型実装やボイラープレート生成はAntigravityの独立枠と最軽量モデルで処理し、Claude/ChatGPT枠を温存する。';
+      } else {
+        service = 'Antigravity';
+        model = 'Orchestrator（Neon計画＋Hydrogen実行）';
+        effort = (v.impact === 'high' || v.diff === 'high') ? 'High（計画）/ Medium（実行）' : 'Medium';
+        alt = 'Codex GPT-6.2 Sol (Medium→テスト実行検証時はHigh) または Claude Code Sonnet 5.5 (Medium)';
+        reason = 'Antigravityの独立枠とOrchestratorの自動分担により、手動切替の文脈喪失ゼロで実装量と枠消費を最適化できる。';
+      }
+    } else {
+      // 通常チャット環境（Step 2）
+      if (isC) {
+        service = avoidOpenAI ? 'Geminiアプリ' : 'ChatGPT通常チャット';
+        model = avoidOpenAI ? 'Gemini 4 Hydrogen' : 'GPT-6.2（通常版）';
+        effort = avoidOpenAI ? 'Low' : 'Instant（枠消費ゼロ）';
+        alt = avoidOpenAI ? 'Claude通常チャット Haiku 5.5 (Low)' : 'Geminiアプリ Gemini 4 Hydrogen (Low)';
+        reason = '定型処理・単純確認では上位モデルによる品質改善幅が極小のため、枠消費ゼロのInstantまたは最軽量モデルに固定する。';
+      } else if (v.task === 'critic') {
+        if (isS && !conserveUpper && !avoidOpenAI) {
+          service = 'ChatGPT Work';
+          model = 'GPT-6.2 Astra';
+          effort = 'High';
+          alt = 'Claude通常チャット Opus 5.5 (High) / Fable 5.2 (High) とのクロス検証';
+        } else {
+          service = avoidOpenAI ? 'Claude通常チャット' : 'ChatGPT通常チャット';
+          model = avoidOpenAI ? 'Claude Opus 5.5' : 'GPT-6.2（通常版）';
+          effort = 'High';
+          alt = avoidOpenAI ? 'Geminiアプリ Gemini 4 Neon (High)' : 'Claude通常チャット Opus 5.5 (High)';
+        }
+        reason = '反証・矛盾検出は生成モデルと別エコシステムへ分離し、細部検査に強いGPT-6.2（High/Astra）を当てることで同系バイアスを防ぐ。';
+      } else if (v.domain === 'math' || v.domain === 'sci') {
+        if (isS && !conserveUpper && !avoidOpenAI) {
+          service = 'ChatGPT Work';
+          model = 'GPT-6.2 Astra';
+          effort = (v.diff === 'max') ? 'High〜Xhigh' : 'High';
+          alt = 'AI Studio / Antigravity Gemini 4 Neon (xHigh) または Claude Fable 5.2 (Xhigh)';
+        } else {
+          service = 'Geminiアプリ';
+          model = 'Gemini 4 Neon';
+          effort = 'High';
+          alt = 'ChatGPT通常チャット GPT-6.2 (High)';
+        }
+        reason = '数理・統計はGemini 4 Neon Highが標準で高効率。厳密証明や最難関問題のみAstra High〜Xhighへ昇格する。';
+      } else if (v.task === 'train') {
+        if (isS && !conserveUpper) {
+          service = 'Claude通常チャット';
+          model = (v.plan === 'claude100') ? 'Claude Fable 5.2' : 'Claude Opus 5.5';
+          effort = 'High';
+          alt = 'Geminiアプリ Gemini 4 Neon (High) / ChatGPT Work GPT-6.2 Astra (High・定量ケース)';
+          reason = '最終面接想定の多段深掘りや高バンド英語精密添削は、文脈のズレを突く精度と文体自然さに優れるClaude系が適する。';
+        } else {
+          service = 'Geminiアプリ';
+          model = 'Gemini 4 Neon';
+          effort = 'Medium';
+          alt = 'ChatGPT通常チャット GPT-6.2 (Medium) / 資料固定クイズは Gemini Notebook';
+          reason = '高頻度の反復演習は応答速度と読みやすさに優れ、独立枠で回せるGemini 4 Neon Mediumが持続可能である。';
+        }
+      } else if (v.domain === 'cs' && v.task === 'struct') {
+        service = (isS && !conserveUpper) ? 'Claude通常チャット' : 'Geminiアプリ';
+        model = (isS && !conserveUpper) ? 'Claude Opus 5.5' : 'Gemini 4 Neon';
+        effort = (v.diff === 'high' || v.diff === 'max') ? 'High' : 'Medium';
+        alt = '教科書・論文PDFベースなら Gemini Notebook（独立枠）';
+        reason = 'CS概念の構造化は高速で明快なNeonを標準とし、抽象度の高い体系化のみOpus 5.5へ引き上げる。';
+      } else if (v.task === 'exec') {
+        service = avoidOpenAI ? 'Geminiアプリ' : 'ChatGPT通常チャット';
+        model = avoidOpenAI ? 'Gemini 4 Hydrogen' : 'GPT-6.2（通常版）';
+        effort = avoidOpenAI ? 'Low〜Medium' : 'Instant（枠消費ゼロ）';
+        alt = 'ファイル横断管理が必要なら Claude Code Sonnet 5.5 (Low〜Medium)';
+        priority = 'C';
+        reason = '定例タスク管理は上位知能の恩恵が小さく、枠消費ゼロのInstantまたはHydrogenで処理する。';
+      } else {
+        // 自己分析・意思決定・文章・事業分析の仮説構築・成果物生成・構造化
+        if (v.plan === 'free') {
+          service = 'Geminiアプリ';
+          model = 'Gemini 4 Neon';
+          effort = (v.quality === 'high' || v.quality === 'max') ? 'High' : 'Medium';
+          alt = 'Claude通常チャット（利用可能枠内）';
+        } else {
+          service = 'Claude通常チャット';
+          model = (isS && v.plan === 'claude100' && !conserveUpper) ? 'Claude Fable 5.2' : 'Claude Opus 5.5';
+          effort = (isS || v.quality === 'high' || v.quality === 'max') ? 'High' : 'Medium';
+          alt = (v.plan === 'google100' && isS)
+            ? 'Geminiアプリ Gemini 4 Carbon (High)'
+            : 'Geminiアプリ Gemini 4 Neon (Medium〜High)（※大量資料は事前にNotebookで圧縮）';
+        }
+        reason = '曖昧な問いの構造化・意図解釈・自然な日本語文章（AI臭の低減）ではClaude Opus 5.5（SランクMax環境はFable 5.2）が最も安定する（※日本語定性評価の最終順位は第8章の実測ログで継続検証）。';
+      }
+    }
+
+    // Step 3: 思考量の微調整（コンサーブや品質要件の反映）
+    if (conserveUpper && effort.includes('High') && v.task !== 'critic') {
+      effort = 'Medium（重要予定前の温存モード）';
+    }
+    if (v.plan === 'google100' && service === 'Geminiアプリ' && isS && !conserveUpper) {
+      model = 'Gemini 4 Carbon';
+      effort = 'High（必要時Deep Think）';
+    }
+
+    // Step 4: 利用枠残量・リセット時間によるフォールバック
+    if (v.quota === 'warn') {
+      if (priority === 'B' || priority === 'C') {
+        guards.push('利用枠警戒（残20〜50%）：B/C作業のため思考量を1段抑制し、タスクごとに /clear で履歴再送を削減すること。');
+        if (effort === 'High' && v.task !== 'critic') effort = 'Medium（警戒時抑制）';
+      } else {
+        guards.push('利用枠警戒（残20〜50%）：A/S作業は維持するが、付随する定型処理はすべてChatGPT Instant／Gemini Hydrogen Lowへ分離すること。');
+      }
+    } else if (v.quota === 'tight' || v.quota === 'empty') {
+      if (v.reset === 'soon' && priority !== 'S') {
+        service = '待機（次回リセット待ち）';
+        model = '切替保留';
+        effort = '-';
+        guards.push('リセットまで30分以内：文脈再構築コストの損失を防ぐため、無理に別社へ移らず回復を待機する。');
+      } else if (priority === 'S' && v.quota === 'empty') {
+        guards.push('Sランク作業で上限到達：まず独立プールの代替候補へ退避。すべて不可かつ締切不可避の場合のみ、従量クレジット（Claude Usage Credits / Google AI Credits / OpenAI追加クレジット）を月額上限付きで一時解放する。');
+      } else {
+        guards.push(`利用枠${v.quota === 'empty' ? '枯渇' : '逼迫'}のため、本命サービスを凍結し「4. 代替候補（独立プール）」へ即時フォールバックすること。`);
+        if (service.includes('Claude')) {
+          service = (v.tool === 'agent') ? 'Antigravity（代替退避）' : 'Geminiアプリ（代替退避）';
+          model = (v.tool === 'agent') ? 'Claude 5.5パートナー別枠 / Neon' : 'Gemini 4 Neon';
+          effort = 'Medium〜High';
+        } else if (service.includes('ChatGPT') || service.includes('Codex')) {
+          service = (v.tool === 'agent') ? 'Antigravity（代替退避）' : 'Geminiアプリ（代替退避）';
+          model = (v.tool === 'agent') ? 'Orchestrator (Neon+Hydrogen)' : 'Gemini 4 Neon';
+          effort = 'Medium〜High';
+        } else if (service.includes('Antigravity')) {
+          service = 'Codex または Claude Code（代替退避）';
+          model = 'GPT-6.2 Sol / Sonnet 5.5';
+          effort = (v.task === 'critic') ? 'High' : 'Medium';
+        } else if (service.includes('Gemini Notebook')) {
+          guards.push('Notebookの重い生成は「後で生成（Generate later）」でキュー予約すること。');
+        }
+      }
+    }
+
+    // 7. 昇格・降格条件の生成
+    if (priority === 'C') {
+      triggers.push('【標準へ昇格】同一プロンプトの修正が2回連続、指示違反が2項目以上、固有データ言及欠落、または根拠なき断定が1件以上発生したら即座に標準モデル（Neon / Sol / Opus Medium）へ移行。');
+    } else {
+      triggers.push('【上位へ昇格】思考量を1段（Medium→High）上げても2ターン連続で同一の論理矛盾・テスト失敗・バグが解消しない、または影響範囲が3ファイル以上に拡大したら上位モデル（Opus High〜Xhigh / Fable 5.2 / Astra High / Carbon High）へ昇格。');
+    }
+    if (model.includes('Astra')) {
+      triggers.push('【Astra検証必須】障害非報告リスク（22.28%）に備え、コマンド実行ログとテスト結果の明示を必ず確認する。');
+    }
+    triggers.push('【思考量の上限・降格】Max/Ultraは「Xhighで不合格かつ自動テスト等で客観判定できる場合」のみ許可。応答2分超またはスコープ逸脱（過思考兆候）が出たら即座に1段降格。直近3回連続一発合格ならMedium/Lowへ降格。');
+    triggers.push('【別サービス切替】同一サービスで3往復以上の堂々巡り、または重要成果物の最終検証工程に入ったら、生履歴を貼らず「目的・制約・失敗ログ（300字以内）」を要約して別プロバイダへ切替。');
+
+    // DOM反映
+    els.outPriority.textContent = `優先度 ${priority}`;
+    els.outPriority.className = `badge prio-${priority}`;
+
+    if (guards.length > 0) {
+      els.guardBox.style.display = 'block';
+      els.guardList.innerHTML = guards.map(g => `<li>${g}</li>`).join('');
+    } else {
+      els.guardBox.style.display = 'none';
+      els.guardList.innerHTML = '';
+    }
+
+    els.outService.textContent = service;
+    els.outModel.textContent = model;
+    els.outEffort.textContent = effort;
+    els.outAlt.textContent = alt;
+    els.outReason.textContent = reason;
+    els.outTriggers.innerHTML = `<ul>${triggers.map(t => `<li>${t}</li>`).join('')}</ul>`;
+  }
+
+  // イベント登録
+  Object.values(els).forEach(el => {
+    if (el && el.tagName === 'SELECT') {
+      el.addEventListener('change', evaluate);
+    }
+  });
+
+  document.querySelectorAll('.preset-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const p = PRESETS[btn.dataset.preset];
+      if (!p) return;
+      Object.entries(p).forEach(([k, val]) => {
+        if (els[k]) els[k].value = val;
+      });
+      evaluate();
+    });
+  });
+
+  els.copyBtn.addEventListener('click', async () => {
+    const now = new Date();
+    const mm = String(now.getMonth() + 1).padStart(2, '0');
+    const dd = String(now.getDate()).padStart(2, '0');
+    const taskLabel = els.task.options[els.task.selectedIndex].text;
+    const line = `| ${mm}/${dd} ${taskLabel} | ${els.outService.textContent} / ${els.outModel.textContent} / ${els.outEffort.textContent} | ◎/○/△/× | リトライ0 / 昇格なし | 修正0分 / 計0分 | 5h枠 -% |`;
+    try {
+      await navigator.clipboard.writeText(line);
+      els.copyStatus.textContent = 'コピー完了';
+      setTimeout(() => { els.copyStatus.textContent = ''; }, 2000);
+    } catch {
+      els.copyStatus.textContent = 'コピー失敗（手動コピーしてください）';
+    }
+  });
+
+  evaluate();
+</script>
 </body>
 </html>
